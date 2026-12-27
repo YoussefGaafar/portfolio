@@ -1,69 +1,30 @@
-# 💼 Portfolio Website 💼
+# ygaafar.dev
 
-Welcome to my Portfolio! This is a dark-light contrast website for showcasing my work as a web developer. It can be customized for any type of portfolio. The site includes custom JavaScript for a typewriter effect and uses the "Lightbox" script for project modals.
+My portfolio, built with [Astro](https://astro.build) and [Three.js](https://threejs.org).
 
-## 📸 Dashboard
+## Run it
 
-![Portfolio Screenshot](./images/screen.png)
+You need Node 22 or newer.
 
-## ✨ Features
-
-- 🌗 Dark and light contrast
-- 📱 Responsive design
-- 🖼️ Full height header/hero
-- 🌄 Background image overlays
-- ⌨️ Typewriter effect in header
-- 💡 Lightbox modals for projects
-- 📊 Progress bar stats
-- 🔥 Font awesome icons
-- 💼 Directly download my CV/Resume
-
-## 🚀 Usage
-
-This website is built with [Bootstrap](https://getbootstrap.com/) and [Sass](https://sass-lang.com/). It uses [Font Awesome](https://fontawesome.com/) for icons.
-
-### Prerequisites
-
-To customize this website, you need to install [Node.js](https://nodejs.org/en/).
-
-### Installation
-
-Clone this repository and run:
-
-```bash
+```sh
 npm install
+npm run dev
 ```
 
-This will install Bootstrap, Sass, and Font Awesome.
+Then open http://localhost:4321. The page updates as you save.
 
-### Building CSS
+`npm run build` writes the finished site to `dist/`, and `npm run preview` serves that version.
 
-To build your CSS files from Sass, run:
+## Where things are
 
-```bash
-npm run sass:build
-```
+- `src/data/site.js`: all the text, skills, jobs, projects and links
+- `src/components/`: one file per section
+- `src/scripts/`: `ui.js` for the page, `stage.js` for the emblem and particles, `diorama.js` for the 3D maps used by `career.js` and `world.js`
+- `src/styles/global.css`: all styles
+- `public/`: files served as they are, including the CV
 
-### Watching Sass Files
+Pushing to `main` builds and publishes the site through GitHub Actions.
 
-To watch your Sass files for changes, run:
+## Credits
 
-```bash
-npm run sass:watch
-```
-
-### Customization
-
-You can add Bootstrap variables to the `bootstrap.scss` file. Refer to `node_modules/bootstrap/dist/scss/_variables.scss` for a list of all the variables. **Do NOT edit the `variables.scss` file directly**, as it will be overwritten when you update Bootstrap.
-
-To add your own custom styles, use the `styles.scss` file.
-
-## 📬 Contact
-
-Feel free to reach out if you have any questions or suggestions!
-
-- Email: [yousfjaafer@gmail.com](mailto:yousfjaafer@gmail.com)
-- LinkedIn: [Youssef Gaafar](https://www.linkedin.com/in/youssefgaafar/)
-- X (Formely Twitter): [@JoGaafar](https://x.com/JoGaafar)
-
-Thank you for visiting my portfolio! 😊
+Technology logos come from [Simple Icons](https://simpleicons.org). The Angular, NgRx and OpenTelemetry logos are used under CC BY 4.0, and the Git logo by Jason Long under CC BY 3.0. All logos are trademarks of their owners.
