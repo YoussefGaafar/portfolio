@@ -161,3 +161,6 @@ header nav{margin-left:auto}.social{display:flex;gap:4px;margin-left:clamp(16px,
 /* Touch: no browser tint on tap. Each control answers in the site's own gold instead. */
 html{-webkit-tap-highlight-color:transparent}#do dl>div,.tile,.chips button,.dots button{-webkit-user-select:none;user-select:none}
 .btn:active,.ways a:active,.tile:active{filter:brightness(1.18)}.social a:active,.burger:active,.shut:active,.chips button:active,.reach div a:active,.end a:active{color:var(--gold);opacity:.75}
+
+/* Real text for screen readers and search engines, next to letters that are only drawn */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
