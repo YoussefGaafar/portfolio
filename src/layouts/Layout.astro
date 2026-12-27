@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import { person } from '../data/site.js';
+const name = person.name.join(' ');
+const title = `${name}, full-stack engineer`;
+const description = `${name} is a full-stack engineer from Egypt who builds web products with TypeScript, React, Next.js, Angular and Node.js.`;
+const url = Astro.site!.href;
+const schema = { '@context': 'https://schema.org', '@type': 'Person', name, jobTitle: person.role, url, sameAs: [person.linkedin, person.github] };
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta name="theme-color" content="#0a0a0b" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Coming back to the middle of the page (a refresh, the back button or a link to a section) skips the opening animation.
+      document.documentElement.classList.add('js');
+      try {
+        const type = performance.getEntriesByType('navigation')[0]?.type, back = type === 'reload' || type === 'back_forward';
+        if (back ? sessionStorage.getItem('y') > innerHeight * 0.6 : location.hash.length > 1 && location.hash !== '#top') document.documentElement.classList.add('quick');
+      } catch {}
+    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <slot />
+    <script>import '../scripts/ui.js';</script>
+  </body>
+</html>

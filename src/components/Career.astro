@@ -1,0 +1,26 @@
+---
+import { career } from '../data/site.js';
+const journey = [...career].reverse(); // oldest first, so the islands climb towards today
+---
+<section id="career" class="mapped" aria-labelledby="career-title">
+  <div class="wpin">
+    <div class="view">
+      <canvas class="map" aria-hidden="true"></canvas>
+      <div class="pins" aria-hidden="true">{journey.map(({ when, current }) => <b class:list={['pin3', { cur: current }]}>{when}</b>)}</div>
+    </div>
+    <div class="panel on" data-over>
+      <h2 id="career-title">The journey</h2>
+      <p>From my first internship to today, one island at a time. Pick one to visit it.</p>
+    </div>
+    {journey.map(({ role, org, text, current }) => (
+      <article class:list={['panel', { cur: current }]}>
+        <h3>{role}</h3>
+        <p class="tech">{org}</p>
+        <p>{text}</p>
+      </article>
+    ))}
+    <div class="chips" role="group" aria-label="Career islands">
+      {['Journey', ...journey.map(({ org }) => org.split(',')[0])].map((name, i) => <button type="button" aria-current={i === 0 ? 'true' : 'false'}>{name}</button>)}
+    </div>
+  </div>
+</section>

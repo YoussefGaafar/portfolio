@@ -1,0 +1,10 @@
+---
+import { person } from '../data/site.js';
+---
+<section id="top">
+  <h1 aria-label={person.name.join(' ')}>{person.name.map((part) => <span aria-hidden="true">{part}</span>)}</h1>
+  <div class="foot">
+    <p class="role">{person.role}</p>
+    <p class="now">{person.now}</p>
+  </div>
+</section>

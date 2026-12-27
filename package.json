@@ -1,18 +1,23 @@
 {
   "name": "portfolio",
-  "version": "1.0.0",
-  "description": "Portfolio Webpage",
-  "main": "index.js",
+  "type": "module",
+  "private": true,
   "scripts": {
-    "run": "npx serve -p 4000",
-    "sass:build": "sass --no-source-map scss:css",
-    "sass:watch": "sass --no-source-map --watch scss:css"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
-  "author": "Youssef Gaafar",
-  "license": "MIT",
+  "dependencies": {
+    "astro": "^7.5.3",
+    "three": "^0.160.1"
+  },
   "devDependencies": {
-    "@fortawesome/fontawesome-free": "^6.4.0",
-    "bootstrap": "^5.2.3",
-    "sass": "^1.62.0"
+    "simple-icons": "^16.42.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }

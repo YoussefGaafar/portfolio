@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import { person } from '../data/site.js';
+import { letterG, letterY, toPath } from '../data/emblem.js';
+const handle = (url: string) => new URL(url).pathname.split('/').filter(Boolean).pop();
+const ways = [
+  { icon: 'linkedin', label: 'LinkedIn', value: handle(person.linkedin), href: person.linkedin, out: true },
+  { icon: 'github', label: 'GitHub', value: handle(person.github), href: person.github, out: true },
+  { icon: 'cv', label: 'CV', value: 'Download PDF', href: person.cv, download: true },
+];
+---
+<footer id="contact">
+  <div class="sky" aria-hidden="true">
+    <span class="cloud"></span><span class="cloud"></span>
+    <span class="beam"></span>
+    <svg viewBox="-3.1 -2.9 6.2 6.6"><path d={toPath(letterG)} /><path d={toPath(letterY)} /></svg>
+  </div>
+  <div class="ask">
+    <h2>Send the signal</h2>
+    <p>Have a role, a product or a hard problem that needs someone reliable? One email and I'm on it.</p>
+    <a class="signal" href={`mailto:${person.email}`}>
+      <b><Icon name="email" /><Icon name="email" /></b>
+      <span>Email me</span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+    </a>
+  </div>
+  <ul class="ways">
+    {ways.map(({ icon, label, value, href, out, download }) => (
+      <li><a href={href} download={download} target={out ? '_blank' : undefined} rel={out ? 'noopener' : undefined}><b><Icon name={icon} /></b><span>{label}</span><strong>{value}</strong></a></li>
+    ))}
+  </ul>
+  <div class="end">
+    <span>© <span id="year">{new Date().getFullYear()}</span> {person.name.join(' ')}</span>
+    <span><span id="place"></span><time id="clock"></time></span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
