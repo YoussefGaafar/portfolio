@@ -1,0 +1,14 @@
+---
+import { about, person } from '../data/site.js';
+---
+<section id="about">
+  <div class="col">
+    <h2>Origin story</h2>
+    <p class="big">{about.lead}</p>
+    {about.more.map((text) => <p>{text}</p>)}
+    <p class="btns">
+      <a class="btn main" href={person.linkedin} target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn" href={person.cv} download>Download my CV</a>
+    </p>
+  </div>
+</section>

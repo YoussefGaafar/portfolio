@@ -1,0 +1,12 @@
+---
+import { areas } from '../data/site.js';
+---
+<section id="do">
+  <div class="col">
+    <h2>What I do</h2>
+    <dl>
+      {areas.map(({ title, text }) => <div><dt><button type="button">{title}</button></dt><dd>{text}</dd></div>)}
+    </dl>
+    <div class="dots" aria-hidden="true">{areas.map(() => <button type="button" tabindex="-1"></button>)}</div>
+  </div>
+</section>
