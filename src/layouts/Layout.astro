@@ -1,24 +1,28 @@
 ---
 import '../styles/global.css';
-import { career, person, skills } from '../data/site.js';
+import { career, person, skills, work } from '../data/site.js';
 const name = person.name.join(' ');
-const title = `${name}, full-stack engineer`;
-const description = `${name} is a full-stack engineer from Egypt who builds web products with TypeScript, React, Next.js, Angular and Node.js.`;
+const title = `${name} | Full-stack Engineer, React and Next.js`;
+// Shared links speak as me. The page title starts with the name, because that is what people search for.
+const hello = `Hi, I'm ${name}`;
+const description = "I'm a full-stack engineer from Egypt. I design, build and run web products with React, Next.js, Angular and Node.js. See my work and my CV.";
 const url = Astro.site!.href;
 const image = new URL('/og.jpg', url).href;
+const employer = career.find((job) => job.current)?.org.split(',')[0]; // nothing is said between two jobs
 const handle = (link: string) => new URL(link).pathname.split('/').filter(Boolean).pop();
 // Tells search engines that this page is the profile of one person, and which other profiles belong to them.
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebSite', '@id': `${url}#site`, url, name, inLanguage: 'en' },
-    { '@type': 'ProfilePage', '@id': `${url}#page`, url, name: title, isPartOf: { '@id': `${url}#site` }, mainEntity: { '@id': `${url}#me` } },
+    { '@type': 'WebSite', '@id': `${url}#site`, url, name, alternateName: new URL(url).hostname, inLanguage: 'en', publisher: { '@id': `${url}#me` } },
+    { '@type': 'ProfilePage', '@id': `${url}#page`, url, name: title, description, inLanguage: 'en', primaryImageOfPage: image, isPartOf: { '@id': `${url}#site` }, mainEntity: { '@id': `${url}#me` } },
     {
-      '@type': 'Person', '@id': `${url}#me`, name, givenName: person.name[0], familyName: person.name[1], alternateName: handle(person.github), url, image, description,
-      jobTitle: person.role, worksFor: { '@type': 'Organization', name: career.find((job) => job.current)!.org.split(',')[0] },
-      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Cairo University' }, address: { '@type': 'PostalAddress', addressCountry: 'EG' },
+      '@type': 'Person', '@id': `${url}#me`, name, givenName: person.name[0], familyName: person.name[1], alternateName: handle(person.github), url, image, description: `${name} is a full-stack engineer from Egypt.`,
+      jobTitle: person.role, ...(employer && { worksFor: { '@type': 'Organization', name: employer } }),
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Cairo University', sameAs: 'https://en.wikipedia.org/wiki/Cairo_University' }, address: { '@type': 'PostalAddress', addressCountry: 'EG' },
       knowsAbout: skills.flatMap(({ items }) => items.map((item) => item.name)), sameAs: [person.linkedin, person.github],
     },
+    ...work.map(({ name: project, text, href }) => ({ '@type': 'CreativeWork', name: project, description: text, url: href, contributor: { '@id': `${url}#me` } })),
   ],
 };
 ---
@@ -36,17 +40,20 @@ const schema = {
     <meta property="og:site_name" content={name} />
     <meta property="profile:first_name" content={person.name[0]} />
     <meta property="profile:last_name" content={person.name[1]} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={hello} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${title}, with the gold YG emblem`} />
+    <meta property="og:image:alt" content={`${name}, full-stack engineer, with the gold YG emblem`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0a0a0b" />
     <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="me" href={person.linkedin} />
+    <link rel="me" href={person.github} />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>
