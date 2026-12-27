@@ -1,0 +1,7 @@
+# Netlify only builds previews of pull requests. The live site is published by GitHub Pages.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
