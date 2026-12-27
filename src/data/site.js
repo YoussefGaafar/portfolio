@@ -109,7 +109,7 @@ export const skills = [
 
 export const career = [
   { when: 'Now', role: 'Full-stack Engineer', org: 'JananTech, July 2026 to present', text: 'I own features end to end: the interface, the API, the database, the release and the monitoring after it.', current: true },
-  { when: '2024', role: 'Angular Developer', org: 'WSS, October 2024 to June 2026', text: 'Built large Angular applications around dynamic form templates and more than 25 shared components. Grew from intern to full-time and mentored junior engineers.' },
+  { when: '2024', role: 'Frontend Engineer', org: 'WSS, October 2024 to June 2026', text: 'Built large Angular applications around dynamic form templates and more than 25 shared components. Grew from intern to full-time and mentored junior engineers.' },
   { when: '2023', role: 'Software Engineer', org: 'Si-Ware, July to August 2023', text: 'Replaced manual Excel sheets with a performance review system, with Google sign-in.' },
   { when: '2023', role: 'Bachelor of Computer Engineering', org: 'Cairo University, 2023', text: 'Graduation project: a 3D scanning app that builds models from ordinary photos.' },
   { when: '2022', role: 'Software Testing Intern', org: 'IBM, August to September 2022', text: 'Tested invoicing and inventory APIs with manual, automated and load tests.' },
