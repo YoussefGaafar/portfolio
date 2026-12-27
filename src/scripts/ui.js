@@ -45,7 +45,7 @@ document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf);
 
 
 // Intro: framework names spin past while the page really loads, then the curtain lifts.
-export const later = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+const later = (f) => (window.requestIdleCallback ? window.requestIdleCallback(f) : setTimeout(f, 200));
 $$('h1 span').forEach((e) => e.replaceChildren(...[...e.textContent].map((c) => { const i = document.createElement('i'); i.textContent = c; return i; })));
 export const load = { done: 0, of: 3, tick() { this.done++; } };
 export const quick = document.documentElement.classList.contains('quick');
@@ -84,11 +84,12 @@ const tell = () => { const now = new Date(); $('#year').textContent = now.getFul
 tell(); setInterval(tell, 15000);
 
 // The 3D parts load only after the page itself is up; the map waits until it is nearly in view.
-const flat = (e) => { console.error(e); document.documentElement.classList.add('flat'); load.done = load.of; };
+// Without 3D every section falls back to plain text, the two maps included.
+const flat = (e) => { console.error(e); for (const el of [document.documentElement, ...$$('.mapped')]) el.classList.add('flat'); load.done = load.of; };
 document.fonts.ready.then(() => load.tick());
 const startStage = () => import('./stage.js').then((s) => { load.tick(); return s.start(); }).catch(flat);
 if (!quick) addEventListener('load', () => later(startStage));
-const whenNear = (id, get) => { const io2 = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io2.disconnect(); get().then((part) => part.start()).catch((err) => { console.error(err); $(id).classList.add('flat'); }); }, { rootMargin: '120% 0px' }); io2.observe($(id)); };
+const whenNear = (id, get) => { const io2 = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io2.disconnect(); if ($(id).classList.contains('flat')) return; get().then((part) => part.start()).catch((err) => { console.error(err); $(id).classList.add('flat'); }); }, { rootMargin: '120% 0px' }); io2.observe($(id)); };
 const maps = { '#career': () => import('./career.js'), '#work': () => import('./world.js') };
 const rest = (skip) => { for (const id in maps) if (id !== skip) whenNear(id, maps[id]); whenNear('#contact', () => import('./place.js')); };
 if (quick) requestAnimationFrame(() => {
