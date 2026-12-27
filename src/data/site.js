@@ -21,7 +21,7 @@ export const person = {
 };
 
 export const about = {
-  lead: 'I\'m an engineer who likes to own the whole thing: what you see, what runs behind it, and what happens when something goes wrong.',
+  lead: 'I\'m Youssef Gaafar, an engineer who likes to own the whole thing: what you see, what runs behind it, and what happens when something goes wrong.',
   more: [
     'I studied computer engineering at Cairo University, started on the frontend, and grew into a full-stack engineer who also mentors newer developers.',
     'I care about clear architecture, accessible interfaces and software that stays dependable long after launch.',

@@ -18,10 +18,9 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting) { stack.classList.a
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
 $$('#about .col>*, #do h2, dl>div, #tech h2, .ask>*, .ways li').forEach((e) => { e.classList.add('rv'); e.style.setProperty('--d', (([...e.parentNode.children].indexOf(e) % 6) * 0.07) + 's'); io.observe(e); });
 
-// Pointer ring
-export const m = { x: innerWidth / 2, y: innerHeight * 0.4, nx: 0, ny: 0, rx: 0, ry: 0, seen: false };
-addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; if (!m.seen) { m.rx = e.clientX; m.ry = e.clientY; } m.seen = true; m.x = e.clientX; m.y = e.clientY; m.nx = e.clientX / innerWidth * 2 - 1; m.ny = e.clientY / innerHeight * 2 - 1; $('#ring').style.opacity = 1; $('#ring').classList.toggle('big', !!e.target.closest?.('a,button')); }, { passive: true });
-document.documentElement.addEventListener('pointerleave', () => { $('#ring').style.opacity = 0; });
+// Where the pointer is, so the 3D can lean towards it
+export const m = { x: innerWidth / 2, y: innerHeight * 0.4, nx: 0, ny: 0, seen: false };
+addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; m.seen = true; m.x = e.clientX; m.y = e.clientY; m.nx = e.clientX / innerWidth * 2 - 1; m.ny = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
 let scene3d = null; export const onFrame = (f) => { scene3d = f; };
 let last = 0, raf = 0;
@@ -37,7 +36,6 @@ const drift = (dt) => { if (glide.to === null) return; if (Math.abs(scrollY - gl
 function frame(now) {
   raf = requestAnimationFrame(frame);
   const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; drift(dt);
-  if (m.seen) { const k = 1 - Math.exp(-dt * 16); m.rx = mix(m.rx, m.x, k); m.ry = mix(m.ry, m.y, k); $('#ring').style.transform = `translate(${m.rx}px,${m.ry}px)`; }
   scene3d?.(dt);
 }
 raf = requestAnimationFrame(frame);
