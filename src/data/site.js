@@ -1,4 +1,4 @@
-// Everything written on the page lives here, so text changes never touch the layout or the 3D code.
+// The content that changes: details, skills, jobs, projects and links. Section titles and intros are in the components.
 
 // `nav` is the plain word in the header. The phone and tablet menu shows `room` with `hint` beside it.
 export const sections = [

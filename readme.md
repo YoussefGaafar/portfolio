@@ -17,8 +17,8 @@ Then open http://localhost:4321. The page updates as you save.
 
 ## Where things are
 
-- `src/data/site.js`: all the text, skills, jobs, projects and links
-- `src/components/`: one file per section
+- `src/data/site.js`: my details, skills, jobs, projects and links
+- `src/components/`: one file per section, with its title and short intro text
 - `src/scripts/`: `ui.js` for the page, `stage.js` for the emblem and particles, `diorama.js` for the 3D maps used by `career.js` and `world.js`
 - `src/styles/global.css`: all styles
 - `public/`: files served as they are, including the CV
