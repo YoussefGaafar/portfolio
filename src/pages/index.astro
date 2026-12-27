@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Intro from '../components/Intro.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import WhatIDo from '../components/WhatIDo.astro';
+import Skills from '../components/Skills.astro';
+import Career from '../components/Career.astro';
+import Work from '../components/Work.astro';
+import Contact from '../components/Contact.astro';
+---
+<Layout>
+  <Intro />
+  <Header />
+  <main>
+    <div id="story">
+      <div class="pin">
+        <canvas id="stage" aria-hidden="true"></canvas>
+      </div>
+      <Hero />
+      <About />
+      <WhatIDo />
+    </div>
+    <Skills />
+    <Career />
+    <Work />
+  </main>
+  <Contact />
+</Layout>
