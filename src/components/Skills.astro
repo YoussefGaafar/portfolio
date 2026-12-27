@@ -1,0 +1,28 @@
+---
+import { skills } from '../data/site.js';
+import { logos } from '../data/logos.js';
+const tiles = skills.flatMap(({ gold, items }) => items.map((item) => ({ ...item, gold })));
+// How many tiles sit in each row, per screen width. Every version narrows to a point, like the shield behind it.
+const shapes: Record<string, number[]> = { xl: [11, 9, 7, 5, 3], lg: [9, 9, 7, 7, 3], md: [7, 7, 7, 5, 5, 3, 1], sm: [5, 5, 5, 5, 5, 4, 3, 2, 1] };
+const ends = Object.entries(shapes).map(([name, rows]) => { let n = 0; return [name, new Set(rows.map((r) => (n += r)))] as const; });
+const breaks = (n: number) => ends.filter(([, set]) => set.has(n)).map(([name]) => name);
+---
+<section id="tech" aria-labelledby="tech-title">
+  <h2 id="tech-title">Tech stack</h2>
+  <p id="use" aria-live="polite">Pick one to see where I use it.</p>
+  <div class="stack">
+    <ul>
+      {tiles.map(({ name, use, gold }, i) => (
+        <>
+          <li style={`--i:${i}`}>
+            <button class:list={['tile', { gold, long: name.split(' ').some((word) => word.length > 11) }]} type="button" data-use={use}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={logos[name as keyof typeof logos].d} class:list={{ line: logos[name as keyof typeof logos].line }} /></svg>
+              <span>{name.split(/(?<=^Open)(?=Tele)/).map((part, n) => <>{n > 0 && <wbr />}{part}</>)}</span>
+            </button>
+          </li>
+          {breaks(i + 1).length > 0 && <li class:list={['row', ...breaks(i + 1)]} aria-hidden="true" />}
+        </>
+      ))}
+    </ul>
+  </div>
+</section>
