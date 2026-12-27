@@ -1,0 +1,25 @@
+---
+import { work } from '../data/site.js';
+---
+<section id="work" class="mapped" aria-labelledby="work-title">
+  <div class="wpin">
+    <div class="view">
+      <canvas class="map" aria-hidden="true"></canvas>
+    </div>
+    <div class="panel on">
+      <h2 id="work-title">Missions</h2>
+      <p>Four products I helped build, on one map. Pick one to visit it, or drag to turn the map.</p>
+    </div>
+    {work.map(({ name, text, tech, href, link }) => (
+      <article class="panel">
+        <h3>{name}</h3>
+        <p>{text}</p>
+        <p class="tech">{tech}</p>
+        <a class="btn" href={href} target="_blank" rel="noopener">{link}</a>
+      </article>
+    ))}
+    <div class="chips" role="group" aria-label="Places on the map">
+      {['Map', ...work.map((w) => w.name)].map((name, i) => <button type="button" aria-current={i === 0 ? 'true' : 'false'}>{name}</button>)}
+    </div>
+  </div>
+</section>
