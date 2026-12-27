@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import { person, sections } from '../data/site.js';
+import { letterG, letterY, toPath } from '../data/emblem.js';
+const social = [
+  { name: 'github', label: 'GitHub', href: person.github, out: true },
+  { name: 'linkedin', label: 'LinkedIn', href: person.linkedin, out: true },
+  { name: 'email', label: 'Email', href: `mailto:${person.email}` },
+];
+---
+<header>
+  <a class="mono" href="#top" aria-label="Youssef Gaafar, back to top">
+    <svg viewBox="-3 -2.8 6 6.4" width="38" height="41" aria-hidden="true"><path d={toPath(letterG)} /><path d={toPath(letterY)} /></svg>
+  </a>
+  <nav aria-label="Main">{sections.filter((s) => s.nav).map(({ id, nav }) => <a href={`#${id}`}>{nav}</a>)}</nav>
+  <div class="social">
+    {social.map(({ name, label, href, out }) => <a href={href} aria-label={label} title={label} target={out ? '_blank' : undefined} rel={out ? 'noopener' : undefined}><Icon name={name} /></a>)}
+  </div>
+  <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i><i></i></button>
+</header>
+
+<dialog id="hq" aria-label="Menu">
+  <div class="bar2">
+    <svg viewBox="-3 -2.8 6 6.4" width="38" height="41" aria-hidden="true"><path d={toPath(letterG)} /><path d={toPath(letterY)} /></svg>
+    <button class="shut" type="button" aria-label="Close menu"></button>
+  </div>
+  <nav class="floors" aria-label="Sections">
+    {sections.map(({ id, room, hint }, i) => <a href={`#${id}`} style={`--i:${i}`}><span>{room}</span><small>{hint}</small></a>)}
+  </nav>
+  <div class="reach">
+    <a class="btn main" href={`mailto:${person.email}`}>Email me</a>
+    <a class="btn" href={person.cv} download>Download my CV</a>
+    <div>{social.filter((s) => s.out).map(({ name, label, href }) => <a href={href} target="_blank" rel="noopener"><Icon name={name} />{label}</a>)}</div>
+  </div>
+</dialog>
