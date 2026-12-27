@@ -86,7 +86,7 @@ vec4 v=modelViewMatrix*vec4(q,1.);gl_Position=projectionMatrix*v;gl_PointSize=uP
       { p: [0, 0, fit(size)], l: [0, 0, 0], sx: 0, sy: (low - size / 2) / H - 0.5 },
       { p: [n ? 0 : 1.6, 0, fit(n ? free * 1.12 : Math.min(H * 0.94, W * 0.6))], l: [0, 0, 0], sx: n ? 0 : -0.25, sy: n ? mid(HEAD, HEAD + free * 1.12) : 0.05 },
       { p: [0, 0.9, far], l: [0, 0, 0], sx: n ? 0 : -0.29, sy: n ? mid(roof + 8, roof + 8 + shapeH) : 0 } ]; };
-  const measure = () => { const w = innerWidth, h = canvas.clientHeight; if (w !== W || h !== H) { W = w; H = h; gl.setPixelRatio(dpr); gl.setSize(W, H, false); U.uPx.value = H * dpr / 0.4986; } S = layout(); };
+  const measure = () => { const w = innerWidth, h = canvas.clientHeight; if (w !== W || h !== H || gl.getPixelRatio() !== dpr) { W = w; H = h; gl.setPixelRatio(dpr); gl.setSize(W, H, false); U.uPx.value = H * dpr / 0.4986; } S = layout(); };
   measure(); new ResizeObserver(measure).observe($('#story'));
   const at = { v: null }, P = new T.Vector3(), L = new T.Vector3(), flatten = (s) => [...s.p, ...s.l, s.sx, s.sy];
   // Phones and upright tablets: the emblem belongs to the story above and the drawing belongs to "What I do". They swap while
